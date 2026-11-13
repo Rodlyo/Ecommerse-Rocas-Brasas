@@ -1,0 +1,103 @@
+<?php
+
+require_once __DIR__ . '/../../core/Model.php';
+
+class Usuario extends Model
+{
+    // buscar
+    public function buscarPorEmail($email)
+    {
+        $stmt = $this->db->prepare('SELECT * FROM usuarios WHERE email = :email');
+        $stmt->execute(['email' => $email]);
+        return $stmt->fetch();
+    }
+
+    public function buscarPorId($id)
+    {
+        $stmt = $this->db->prepare('SELECT * FROM usuarios WHERE id = :id');
+        $stmt->execute(['id' => $id]);
+        return $stmt->fetch();
+    }
+
+    // registro
+    public function crear($nombre, $dni, $telefono, $email, $passwordHash, $rol = 'usuario')
+    {
+        $stmt = $this->db->prepare(
+            'INSERT INTO usuarios (nombre, dni, telefono, email, password, rol)
+             VALUES (:nombre, :dni, :telefono, :email, :password, :rol)'
+        );
+        $stmt->execute([
+            'nombre' => $nombre,
+            'dni' => $dni,
+            'telefono' => $telefono,
+            'email' => $email,
+            'password' => $passwordHash,
+            'rol' => $rol,
+        ]);
+    }
+
+    // validar
+    public function validar($datos, $id = 0)
+    {
+        if ($datos['nombre'] === '' || $datos['dni'] === '' || $datos['telefono'] === '' || $datos['email'] === '') {
+            return 'Completa todos los campos';
+        }
+
+        if ($id === 0 && $datos['password'] === '') {
+            return 'Completa todos los campos';
+        }
+
+        if (!ctype_digit($datos['dni']) || strlen($datos['dni']) !== 8) {
+            return 'El DNI debe tener 8 dígitos';
+        }
+
+        if (!ctype_digit($datos['telefono']) || strlen($datos['telefono']) !== 9) {
+            return 'El teléfono debe tener 9 dígitos';
+        }
+
+        if (!filter_var($datos['email'], FILTER_VALIDATE_EMAIL)) {
+            return 'El correo electrónico no es válido';
+        }
+
+        if ($datos['password'] !== '' && strlen($datos['password']) < 8) {
+            return 'La contraseña debe tener al menos 8 caracteres';
+        }
+
+        if ($datos['password'] !== $datos['confirmar']) {
+            return 'Las contraseñas no coinciden';
+        }
+
+        if ($this->existe('email', $datos['email'], $id)) {
+            return 'Ese correo ya está registrado';
+        }
+
+        if ($this->existe('dni', $datos['dni'], $id)) {
+            return 'Ese DNI ya está registrado';
+        }
+
+        return null;
+    }
+
+    // validar duplicados
+    public function existe($campo, $valor, $idExcluir = 0)
+    {
+        $stmt = $this->db->prepare("SELECT id FROM usuarios WHERE {$campo} = :valor AND id != :id");
+        $stmt->execute(['valor' => $valor, 'id' => $idExcluir]);
+        return (bool) $stmt->fetch();
+    }
+
+    // actualizar perfil
+    public function actualizar($id, $nombre, $dni, $telefono, $email, $passwordHash = null)
+    {
+        $campos = 'nombre = :nombre, dni = :dni, telefono = :telefono, email = :email';
+        $datos = ['nombre' => $nombre, 'dni' => $dni, 'telefono' => $telefono, 'email' => $email, 'id' => $id];
+
+        if ($passwordHash !== null) {
+            $campos .= ', password = :password';
+            $datos['password'] = $passwordHash;
+        }
+
+        $stmt = $this->db->prepare("UPDATE usuarios SET {$campos} WHERE id = :id");
+        $stmt->execute($datos);
+    }
+}

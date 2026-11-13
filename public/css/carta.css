@@ -1,0 +1,89 @@
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+    padding: 60px 40px;
+    background-color: #f8f5ef;
+}
+
+.menu-encabezado {
+    max-width: 640px;
+    margin: 0 auto 48px;
+    text-align: center;
+}
+
+.menu-encabezado h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #302c2c;
+    margin-bottom: 12px;
+}
+
+.menu-encabezado p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #77716f;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.plato-card {
+    background-color: #ffffff;
+    border: 1px solid #ded9d3;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    overflow: hidden;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.plato-card-imagen,
+.plato-card-imagen-vacia {
+    width: calc(100% + 48px);
+    height: 160px;
+    margin: -24px -24px 0;
+    object-fit: cover;
+    display: block;
+}
+
+.plato-card-imagen-vacia {
+    background-color: #f1ece3;
+}
+
+.plato-card-nombre {
+    font-size: 17px;
+    font-weight: 700;
+    color: #302c2c;
+}
+
+.plato-card-descripcion {
+    flex: 1;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #77716f;
+}
+
+.plato-card-precio {
+    font-size: 20px;
+    font-weight: 700;
+    color: #681225;
+}
+
+.menu-vacio {
+    max-width: 480px;
+    margin: 0 auto;
+    text-align: center;
+    color: #77716f;
+    font-size: 14px;
+}

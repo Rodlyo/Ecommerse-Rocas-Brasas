@@ -1,0 +1,253 @@
+.navbar {
+    padding: 18px 40px;
+}
+
+.auth-panel {
+    background-color: #f8f5ef;
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.contenido {
+    width: 100%;
+    max-width: 400px;
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 20px;
+    border: 1px solid rgba(222, 217, 211, 0.6);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+}
+
+.icono-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 24px;
+}
+
+.icono-caja {
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(104, 18, 37, 0.1);
+    border: 1px solid rgba(104, 18, 37, 0.2);
+    border-radius: 16px;
+    color: #681225;
+}
+
+.icono-caja svg {
+    width: 30px;
+    height: 30px;
+}
+
+.encabezado {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.encabezado h1 {
+    font-family: 'Inter', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: #302c2c;
+    margin-bottom: 8px;
+}
+
+.encabezado p {
+    font-size: 13px;
+    color: #77716f;
+    line-height: 1.5;
+}
+
+.error {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: #ffe3e3;
+    border: 1px solid rgba(176, 42, 42, 0.2);
+    color: #b02a2a;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.error svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.exito {
+    background: #e6f4ea;
+    color: #1e7a34;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.campo {
+    margin-bottom: 20px;
+}
+
+.campo-cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 7px;
+}
+
+.campo label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #393434;
+}
+
+.olvidaste {
+    font-size: 11px;
+    color: #77716f;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.olvidaste:hover {
+    color: #681225;
+}
+
+.campo input[type="email"],
+.campo input[type="password"],
+.campo input[type="text"] {
+    width: 100%;
+    height: 44px;
+    padding: 0 16px;
+    border: 1px solid #ded9d3;
+    border-radius: 10px;
+    background-color: #ffffff;
+    color: #393434;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.campo input:focus {
+    border-color: #681225;
+    box-shadow: 0 0 0 3px rgba(104, 18, 37, 0.15);
+}
+
+.input-password {
+    position: relative;
+}
+
+.input-password input {
+    padding-right: 44px;
+}
+
+.mostrar {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: #77716f;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+.mostrar:hover {
+    color: #681225;
+}
+
+.mostrar svg {
+    width: 18px;
+    height: 18px;
+}
+
+.icono-ojo-cerrado {
+    display: none;
+}
+
+.recordar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.recordar input {
+    width: 16px;
+    height: 16px;
+    accent-color: #681225;
+    cursor: pointer;
+}
+
+.recordar label {
+    font-size: 13px;
+    color: #77716f;
+    cursor: pointer;
+}
+
+.btn-ingresar {
+    width: 100%;
+    height: 48px;
+    border: none;
+    border-radius: 10px;
+    background-color: #681225;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 6px 14px rgba(104, 18, 37, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-ingresar svg {
+    width: 14px;
+    height: 14px;
+}
+
+.btn-ingresar:hover {
+    background-color: #53101d;
+}
+
+.btn-ingresar:active {
+    transform: scale(0.99);
+}
+
+.footer {
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(222, 217, 211, 0.6);
+    text-align: center;
+}
+
+.footer p {
+    font-size: 13px;
+    color: #77716f;
+}
+
+.footer a {
+    color: #681225;
+    font-weight: 600;
+    text-decoration: none;
+    margin-left: 4px;
+}
+
+.footer a:hover {
+    text-decoration: underline;
+}

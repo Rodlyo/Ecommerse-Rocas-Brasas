@@ -1,0 +1,145 @@
+.contenido-crud {
+    min-height: calc(100vh - 73px);
+    padding: 32px 40px 48px;
+    background-color: #f8f5ef;
+}
+
+.seccion-titulo h1 {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 400;
+    color: #302c2c;
+    margin-bottom: 4px;
+}
+
+.seccion-titulo p {
+    font-size: 13px;
+    color: #77716f;
+    margin-bottom: 24px;
+}
+
+.formulario {
+    background-color: #ffffff;
+    padding: 25px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    margin-bottom: 30px;
+}
+
+.input-group {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.input-group input,
+.input-group select {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #ded9d3;
+    background-color: #ffffff;
+    font-family: inherit;
+    outline: none;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+    border-color: #681225;
+}
+
+.btn-guardar {
+    padding: 12px 25px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    background-color: #681225;
+    color: white;
+    transition: background 0.3s;
+}
+
+.btn-guardar:hover {
+    background-color: #53101d;
+}
+
+.tabla-contenedor {
+    background-color: #faf7f1;
+    border: 1px solid #ded9d3;
+    padding: 5px;
+    overflow-x: auto;
+}
+
+.tabla-crud {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: transparent;
+}
+
+.tabla-crud th {
+    color: #681225;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 18px 15px;
+    text-align: left;
+    border-bottom: 1px solid #ded9d3;
+}
+
+.tabla-crud td {
+    padding: 15px;
+    font-size: 14px;
+    border-bottom: 1px solid #f0ece1;
+    background-color: #ffffff;
+}
+
+.tabla-crud img,
+.miniatura-vacia {
+    display: block;
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+}
+
+.miniatura-vacia {
+    background-color: #f0ece1;
+}
+
+.estado-activo {
+    color: #1e7a34;
+    font-weight: bold;
+}
+
+.estado-inactivo {
+    color: #b02a2a;
+    font-weight: bold;
+}
+
+.celda-acciones {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.btn-accion {
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    color: white;
+}
+
+.btn-editar {
+    background-color: #1e7a34;
+}
+
+.btn-editar:hover {
+    background-color: #155d27;
+}
+
+.btn-eliminar {
+    background-color: #b02a2a;
+}
+
+.btn-eliminar:hover {
+    background-color: #8f2222;
+}
