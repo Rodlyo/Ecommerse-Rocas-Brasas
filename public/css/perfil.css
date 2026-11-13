@@ -1,0 +1,58 @@
+.perfil-wrap {
+    min-height: calc(100vh - 73px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    background-color: #f8f5ef;
+}
+
+.divisor {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: #77716f;
+    margin: 8px 0 16px;
+    padding-top: 20px;
+    border-top: 1px solid #ded9d3;
+}
+
+.acciones {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.btn-primario {
+    padding: 12px 24px;
+    background-color: #681225;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-primario:hover {
+    background-color: #53101d;
+}
+
+.btn-secundario {
+    padding: 12px 20px;
+    border: 1px solid #ded9d3;
+    border-radius: 10px;
+    color: #393434;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+.btn-secundario:hover {
+    background-color: #f8f5ef;
+}

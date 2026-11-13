@@ -1,0 +1,91 @@
+.navbar-publico {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    min-height: 70px;
+    padding: 0 40px;
+    gap: 24px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 32px;
+    flex: 1;
+}
+
+.nav-links a {
+    position: relative;
+    color: #393434;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: color 0.15s;
+}
+
+.nav-links a:hover,
+.nav-links a.activo {
+    color: #4a0e1a;
+    font-weight: 700;
+}
+
+.navbar-usuario {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.navbar-usuario-nombre {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #4a0e1a;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.navbar-usuario-nombre svg {
+    width: 14px;
+    height: 14px;
+}
+
+.navbar-usuario-nombre:hover {
+    color: #53101d;
+}
+
+.btn-navbar {
+    min-width: 81px;
+    height: 41px;
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0;
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.2s;
+}
+
+.btn-entrar {
+    background-color: #4a0e1a;
+    color: #ffffff;
+}
+
+.btn-entrar:hover {
+    background-color: #53101d;
+}
+
+.btn-salir {
+    color: #4a0e1a;
+    border: 1px solid #4a0e1a;
+}
+
+.btn-salir:hover {
+    background-color: #f1ece3;
+}

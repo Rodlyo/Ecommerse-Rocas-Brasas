@@ -1,0 +1,50 @@
+.footer-principal {
+    background-color: #4a0e1a;
+    color: rgba(255, 255, 255, 0.65);
+    padding: 24px 40px;
+}
+
+.footer-contenido {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.footer-marca {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+}
+
+.footer-logo {
+    font-size: 16px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.footer-social {
+    display: flex;
+    gap: 16px;
+}
+
+.footer-social a {
+    display: flex;
+    color: rgba(255, 255, 255, 0.65);
+    transition: color 0.15s;
+}
+
+.footer-social a:hover {
+    color: #ffffff;
+}
+
+.footer-social svg {
+    width: 24px;
+    height: 24px;
+}
