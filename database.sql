@@ -21,6 +21,7 @@ INSERT INTO usuarios (nombre, dni, telefono, email, password, rol) VALUES
 CREATE TABLE platos (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nombre VARCHAR(100) NOT NULL,
+    categoria ENUM('pollos', 'parrillas', 'entradas', 'criollos', 'guarniciones', 'bebidas') NOT NULL DEFAULT 'pollos',
     stock INT NOT NULL DEFAULT 0,
     estado ENUM('Activo', 'Inactivo') NOT NULL DEFAULT 'Activo',
     precio DECIMAL(10,2) NOT NULL,
@@ -29,9 +30,40 @@ CREATE TABLE platos (
     creado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
-INSERT INTO platos (nombre, stock, estado, precio, descripcion) VALUES
-('Lomo Saltado', 20, 'Activo', 25.00, 'Carne de res con cebolla, tomate y papas fritas'),
-('Ceviche Clásico', 0, 'Inactivo', 30.00, 'Pescado fresco del día con ají limo y camote'),
-('Pollo a la Brasa', 15, 'Activo', 35.00, 'Pollo sazonado y asado al carbón, acompañado de papas fritas'),
-('Arroz con Pollo', 25, 'Inactivo', 20.00, 'Arroz blanco con trozos de pollo, verduras y especias'),
-('Seco de Res', 10, 'Activo', 28.00, 'Carne de res guisada con cilantro, acompañado de arroz y frijoles');
+INSERT INTO platos (nombre, categoria, stock, estado, precio, descripcion) VALUES
+('Lomo Saltado', 'criollos', 20, 'Activo', 25.00, 'Carne de res con cebolla, tomate y papas fritas'),
+('Ceviche Clásico', 'criollos', 0, 'Inactivo', 30.00, 'Pescado fresco del día con ají limo y camote'),
+('Pollo a la Brasa', 'pollos', 15, 'Activo', 35.00, 'Pollo sazonado y asado al carbón, acompañado de papas fritas'),
+('Arroz con Pollo', 'criollos', 25, 'Inactivo', 20.00, 'Arroz blanco con trozos de pollo, verduras y especias'),
+('Seco de Res', 'criollos', 10, 'Activo', 28.00, 'Carne de res guisada con cilantro, acompañado de arroz y frijoles'),
+('1/4 Pollo a la Brasa', 'pollos', 30, 'Activo', 21.50, 'Un cuarto de pollo a la brasa (pecho o pierna) con papas fritas y ensalada'),
+('Parrilla Familiar Rocas Brasas', 'parrillas', 10, 'Activo', 89.00, '1/2 pollo, anticuchos, mollejitas, chorizo, papas familiares y ensalada'),
+('Anticuchos de Corazón', 'entradas', 20, 'Activo', 24.00, 'Dos palitos de corazón marinado en ají panca, con choclo y papa dorada'),
+('Salchipapa Especial', 'entradas', 20, 'Activo', 18.50, 'Papas crujientes con salchicha, huevo frito y queso derretido'),
+('Porción de Papas Fritas', 'guarniciones', 40, 'Activo', 9.00, 'Papas amarillas fritas, crocantes por fuera y suaves por dentro'),
+('Ensalada Fresca', 'guarniciones', 30, 'Activo', 8.00, 'Lechuga, tomate, pepino y zanahoria con vinagreta de la casa'),
+('Chicha Morada 1 L', 'bebidas', 25, 'Activo', 14.00, 'Maíz morado, piña, manzana, canela y clavo de olor'),
+('Inca Kola 1.5 L', 'bebidas', 30, 'Activo', 11.00, 'La bebida de sabor nacional, bien helada');
+
+CREATE TABLE pedidos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    usuario_id INT NOT NULL,
+    hora_recojo VARCHAR(50) NOT NULL,
+    comprobante ENUM('Boleta', 'Factura') NOT NULL DEFAULT 'Boleta',
+    metodo_pago ENUM('Tarjeta', 'Yape/Plin', 'Efectivo') NOT NULL,
+    total DECIMAL(10,2) NOT NULL,
+    estado ENUM('Pendiente', 'Preparando', 'Listo', 'Entregado', 'Cancelado') NOT NULL DEFAULT 'Pendiente',
+    creado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (usuario_id) REFERENCES usuarios(id)
+);
+
+CREATE TABLE pedido_detalle (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    pedido_id INT NOT NULL,
+    plato_id INT NOT NULL,
+    cantidad INT NOT NULL,
+    precio_unitario DECIMAL(10,2) NOT NULL,
+    subtotal DECIMAL(10,2) NOT NULL,
+    FOREIGN KEY (pedido_id) REFERENCES pedidos(id) ON DELETE CASCADE,
+    FOREIGN KEY (plato_id) REFERENCES platos(id)
+);

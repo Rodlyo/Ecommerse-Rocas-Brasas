@@ -9,7 +9,8 @@
 body,
 button,
 input,
-select {
+select,
+textarea {
     font-family: 'Inter', sans-serif;
 }
 

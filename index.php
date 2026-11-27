@@ -45,6 +45,7 @@ $router->get('logout', ['AuthController', 'logout']);
 
 // pedidos
 $router->get('pedidos', ['PedidosController', 'index']);
+$router->post('pedidos/crear', ['PedidosController', 'crear']);
 
 // cocina
 $router->get('gestion-menu', ['CocinaController', 'gestionMenu']);
