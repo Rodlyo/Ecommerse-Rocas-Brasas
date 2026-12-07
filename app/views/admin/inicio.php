@@ -1,3 +1,18 @@
+<?php
+$e = function ($valor) {
+    return htmlspecialchars((string) $valor);
+};
+$diasCortos = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+$claseEstado = [
+    'Pendiente' => 'estado-pendiente',
+    'Preparando' => 'estado-cocina',
+    'Listo' => 'estado-listo',
+    'Entregado' => 'estado-entregado',
+    'Cancelado' => 'estado-cancelado',
+];
+$maxVentas = max(array_column($ventasSemana, 'ventas') ?: [0]);
+$maxUnidades = $masVendidos ? (int) $masVendidos[0]['unidades'] : 0;
+?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -31,7 +46,7 @@
                         </div>
                         <div>
                             <p class="stat-label">Ventas de hoy</p>
-                            <p class="stat-valor">S/ 1,245.00</p>
+                            <p class="stat-valor">S/ <?= number_format($resumen['ventas'], 2) ?></p>
                         </div>
                     </div>
 
@@ -41,7 +56,7 @@
                         </div>
                         <div>
                             <p class="stat-label">Pedidos de hoy</p>
-                            <p class="stat-valor">86</p>
+                            <p class="stat-valor"><?= (int) $resumen['pedidos'] ?></p>
                         </div>
                     </div>
 
@@ -51,7 +66,7 @@
                         </div>
                         <div>
                             <p class="stat-label">Usuarios registrados</p>
-                            <p class="stat-valor">342</p>
+                            <p class="stat-valor"><?= (int) $usuarios ?></p>
                         </div>
                     </div>
 
@@ -61,7 +76,7 @@
                         </div>
                         <div>
                             <p class="stat-label">Platos activos</p>
-                            <p class="stat-valor">42</p>
+                            <p class="stat-valor"><?= (int) $platosActivos ?></p>
                         </div>
                     </div>
                 </div>
@@ -69,131 +84,76 @@
                 <div class="charts-grid">
 
                     <div class="chart-card">
-                        <h2>Ventas de la semana (S/)</h2>
+                        <h2>Ventas de los últimos 7 días (S/)</h2>
                         <div class="bar-chart">
-                            <div class="bar-col">
-                                <span class="bar-valor">420</span>
-                                <div class="bar" style="height: 51%;"></div>
-                                <span class="bar-label">Lun</span>
-                            </div>
-                            <div class="bar-col">
-                                <span class="bar-valor">380</span>
-                                <div class="bar" style="height: 46%;"></div>
-                                <span class="bar-label">Mar</span>
-                            </div>
-                            <div class="bar-col">
-                                <span class="bar-valor">510</span>
-                                <div class="bar" style="height: 62%;"></div>
-                                <span class="bar-label">Mié</span>
-                            </div>
-                            <div class="bar-col">
-                                <span class="bar-valor">460</span>
-                                <div class="bar" style="height: 56%;"></div>
-                                <span class="bar-label">Jue</span>
-                            </div>
-                            <div class="bar-col">
-                                <span class="bar-valor">690</span>
-                                <div class="bar" style="height: 84%;"></div>
-                                <span class="bar-label">Vie</span>
-                            </div>
-                            <div class="bar-col">
-                                <span class="bar-valor">820</span>
-                                <div class="bar" style="height: 100%;"></div>
-                                <span class="bar-label">Sáb</span>
-                            </div>
-                            <div class="bar-col">
-                                <span class="bar-valor">350</span>
-                                <div class="bar" style="height: 43%;"></div>
-                                <span class="bar-label">Dom</span>
-                            </div>
+                            <?php foreach ($ventasSemana as $dia): ?>
+                                <?php $altura = $maxVentas > 0 ? round($dia['ventas'] / $maxVentas * 100) : 0; ?>
+                                <div class="bar-col" title="<?= date('d/m', strtotime($dia['fecha'])) ?>: S/ <?= number_format($dia['ventas'], 2) ?>">
+                                    <span class="bar-valor"><?= number_format($dia['ventas'], 0) ?></span>
+                                    <div class="bar<?= $dia['hoy'] ? ' bar-hoy' : '' ?>" style="height: <?= $altura ?>%;"></div>
+                                    <span class="bar-label"><?= $dia['hoy'] ? 'Hoy' : $diasCortos[(int) date('w', strtotime($dia['fecha']))] ?></span>
+                                </div>
+                            <?php endforeach; ?>
                         </div>
                     </div>
 
                     <div class="chart-card">
                         <h2>Platos más vendidos</h2>
-                        <ul class="top-platos">
-                            <li class="plato-row">
-                                <span class="plato-nombre">1/4 Pollo con Papas</span>
-                                <span class="plato-barra-wrap"><span class="plato-barra" style="width: 100%;"></span></span>
-                                <span class="plato-numero">410</span>
-                            </li>
-                            <li class="plato-row">
-                                <span class="plato-nombre">Pollo a la Brasa Entero</span>
-                                <span class="plato-barra-wrap"><span class="plato-barra" style="width: 78%;"></span></span>
-                                <span class="plato-numero">320</span>
-                            </li>
-                            <li class="plato-row">
-                                <span class="plato-nombre">1/2 Pollo con Ensalada</span>
-                                <span class="plato-barra-wrap"><span class="plato-barra" style="width: 59%;"></span></span>
-                                <span class="plato-numero">240</span>
-                            </li>
-                            <li class="plato-row">
-                                <span class="plato-nombre">Pollo Broaster</span>
-                                <span class="plato-barra-wrap"><span class="plato-barra" style="width: 44%;"></span></span>
-                                <span class="plato-numero">180</span>
-                            </li>
-                            <li class="plato-row">
-                                <span class="plato-nombre">Anticuchos de Corazón</span>
-                                <span class="plato-barra-wrap"><span class="plato-barra" style="width: 37%;"></span></span>
-                                <span class="plato-numero">150</span>
-                            </li>
-                        </ul>
+                        <?php if (empty($masVendidos)): ?>
+                            <p class="dashboard-vacio">Aún no hay ventas registradas.</p>
+                        <?php else: ?>
+                            <ul class="top-platos">
+                                <?php foreach ($masVendidos as $plato): ?>
+                                    <?php $ancho = $maxUnidades > 0 ? round($plato['unidades'] / $maxUnidades * 100) : 0; ?>
+                                    <li class="plato-row">
+                                        <span class="plato-nombre"><?= $e($plato['nombre']) ?></span>
+                                        <span class="plato-barra-wrap"><span class="plato-barra" style="width: <?= $ancho ?>%;"></span></span>
+                                        <span class="plato-numero"><?= (int) $plato['unidades'] ?></span>
+                                    </li>
+                                <?php endforeach; ?>
+                            </ul>
+                        <?php endif; ?>
                     </div>
 
                 </div>
 
                 <div class="chart-card pedidos-recientes">
-                    <h2>Pedidos recientes</h2>
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Pedido</th>
-                                <th>Cliente</th>
-                                <th>Plato principal</th>
-                                <th>Total</th>
-                                <th>Estado</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>#1042</td>
-                                <td>Carlos Mendoza</td>
-                                <td>1/4 Pollo con Papas</td>
-                                <td>S/ 25.00</td>
-                                <td><span class="estado estado-listo">Listo</span></td>
-                            </tr>
-                            <tr>
-                                <td>#1041</td>
-                                <td>Lucía Ramos</td>
-                                <td>Pollo a la Brasa Entero</td>
-                                <td>S/ 35.00</td>
-                                <td><span class="estado estado-cocina">En cocina</span></td>
-                            </tr>
-                            <tr>
-                                <td>#1040</td>
-                                <td>Jorge Quispe</td>
-                                <td>1/2 Pollo con Ensalada</td>
-                                <td>S/ 35.00</td>
-                                <td><span class="estado estado-entregado">Entregado</span></td>
-                            </tr>
-                            <tr>
-                                <td>#1039</td>
-                                <td>Ana Torres</td>
-                                <td>Anticuchos de Corazón</td>
-                                <td>S/ 18.00</td>
-                                <td><span class="estado estado-cocina">En cocina</span></td>
-                            </tr>
-                            <tr>
-                                <td>#1038</td>
-                                <td>Miguel Flores</td>
-                                <td>Pollo Broaster</td>
-                                <td>S/ 28.00</td>
-                                <td><span class="estado estado-entregado">Entregado</span></td>
-                            </tr>
-                        </tbody>
-                    </table>
+                    <div class="chart-cabecera">
+                        <h2>Pedidos recientes</h2>
+                        <a class="chart-enlace" href="<?= BASE_URL ?>admin/pedidos">Ver todos</a>
+                    </div>
+                    <?php if (empty($recientes)): ?>
+                        <p class="dashboard-vacio">Aún no hay pedidos.</p>
+                    <?php else: ?>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Pedido</th>
+                                    <th>Cliente</th>
+                                    <th>Plato principal</th>
+                                    <th>Total</th>
+                                    <th>Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php foreach ($recientes as $pedido): ?>
+                                    <?php
+                                    $items = $pedido['items'];
+                                    $principal = $items ? $items[0]['nombre'] : '—';
+                                    $extra = count($items) > 1 ? ' y ' . (count($items) - 1) . ' más' : '';
+                                    ?>
+                                    <tr>
+                                        <td>#<?= (int) $pedido['id'] ?></td>
+                                        <td><?= $e($pedido['cliente']) ?></td>
+                                        <td><?= $e($principal . $extra) ?></td>
+                                        <td>S/ <?= number_format((float) $pedido['total'], 2) ?></td>
+                                        <td><span class="estado <?= $claseEstado[$pedido['estado']] ?? 'estado-entregado' ?>"><?= $e($pedido['estado']) ?></span></td>
+                                    </tr>
+                                <?php endforeach; ?>
+                            </tbody>
+                        </table>
+                    <?php endif; ?>
                 </div>
-
 
             </main>
 

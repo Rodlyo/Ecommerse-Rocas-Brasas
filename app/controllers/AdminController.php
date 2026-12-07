@@ -4,6 +4,8 @@ require_once __DIR__ . '/../../core/Controller.php';
 require_once __DIR__ . '/PlatosController.php';
 require_once __DIR__ . '/PedidosController.php';
 require_once __DIR__ . '/../models/Usuario.php';
+require_once __DIR__ . '/../models/Plato.php';
+require_once __DIR__ . '/../models/Pedido.php';
 
 class AdminController extends Controller
 {
@@ -13,10 +15,20 @@ class AdminController extends Controller
         $this->requerirLogin('admin');
     }
 
-    // inicio
+    // inicio (dashboard con datos reales)
     public function inicio()
     {
-        $this->render('admin/inicio', ['activo' => 'inicio']);
+        $pedidoModelo = new Pedido();
+
+        $this->render('admin/inicio', [
+            'activo' => 'inicio',
+            'resumen' => $pedidoModelo->resumenHoy(),
+            'usuarios' => (new Usuario())->contarTodos(),
+            'platosActivos' => (new Plato())->contarActivos(),
+            'ventasSemana' => $pedidoModelo->ventasUltimosDias(7),
+            'masVendidos' => $pedidoModelo->masVendidos(5),
+            'recientes' => $pedidoModelo->recientes(5),
+        ]);
     }
 
     // usuarios

@@ -29,6 +29,11 @@ class Plato extends Model
         return $stmt->fetchAll();
     }
 
+    public function contarActivos()
+    {
+        return (int) $this->db->query("SELECT COUNT(*) FROM platos WHERE estado = 'Activo'")->fetchColumn();
+    }
+
     public function buscarPorId($id)
     {
         $stmt = $this->db->prepare('SELECT * FROM platos WHERE id = :id');

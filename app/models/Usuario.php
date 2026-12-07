@@ -22,6 +22,11 @@ class Usuario extends Model
         return $stmt->fetchAll();
     }
 
+    public function contarTodos()
+    {
+        return (int) $this->db->query('SELECT COUNT(*) FROM usuarios')->fetchColumn();
+    }
+
     public function cambiarRol($id, $rol)
     {
         $stmt = $this->db->prepare('UPDATE usuarios SET rol = :rol WHERE id = :id');

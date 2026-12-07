@@ -108,6 +108,84 @@ class Pedido extends Model
         }
     }
 
+    // ===== dashboard del admin (se cuentan todos los pedidos menos los cancelados) =====
+
+    // pedidos y ventas de hoy
+    public function resumenHoy()
+    {
+        $fila = $this->db->query(
+            "SELECT COUNT(*) AS pedidos, COALESCE(SUM(total), 0) AS ventas
+             FROM pedidos
+             WHERE DATE(creado_en) = CURDATE() AND estado <> 'Cancelado'"
+        )->fetch();
+
+        return ['pedidos' => (int) $fila['pedidos'], 'ventas' => (float) $fila['ventas']];
+    }
+
+    // ventas por día de los últimos $dias días (hoy incluido), con 0 en los días sin ventas
+    // las fechas salen de MySQL para que "hoy" coincida con creado_en
+    public function ventasUltimosDias($dias = 7)
+    {
+        $dias = max(1, (int) $dias);
+        $hoy = $this->db->query('SELECT CURDATE()')->fetchColumn();
+
+        $stmt = $this->db->prepare(
+            "SELECT DATE(creado_en) AS dia, SUM(total) AS ventas
+             FROM pedidos
+             WHERE creado_en >= :desde AND estado <> 'Cancelado'
+             GROUP BY DATE(creado_en)"
+        );
+        $desde = date('Y-m-d', strtotime($hoy . ' -' . ($dias - 1) . ' days'));
+        $stmt->execute(['desde' => $desde]);
+
+        $porDia = [];
+        foreach ($stmt->fetchAll() as $fila) {
+            $porDia[$fila['dia']] = (float) $fila['ventas'];
+        }
+
+        $serie = [];
+        for ($i = $dias - 1; $i >= 0; $i--) {
+            $fecha = date('Y-m-d', strtotime($hoy . ' -' . $i . ' days'));
+            $serie[] = ['fecha' => $fecha, 'ventas' => $porDia[$fecha] ?? 0.0, 'hoy' => $fecha === $hoy];
+        }
+
+        return $serie;
+    }
+
+    // platos con más unidades vendidas
+    public function masVendidos($limite = 5)
+    {
+        $stmt = $this->db->prepare(
+            "SELECT pl.nombre, SUM(d.cantidad) AS unidades
+             FROM pedido_detalle d
+             JOIN pedidos p ON p.id = d.pedido_id
+             JOIN platos pl ON pl.id = d.plato_id
+             WHERE p.estado <> 'Cancelado'
+             GROUP BY pl.id, pl.nombre
+             ORDER BY unidades DESC, pl.nombre
+             LIMIT :limite"
+        );
+        $stmt->bindValue('limite', (int) $limite, PDO::PARAM_INT);
+        $stmt->execute();
+
+        return $stmt->fetchAll();
+    }
+
+    // últimos pedidos con el nombre del cliente y sus platos
+    public function recientes($limite = 5)
+    {
+        $stmt = $this->db->prepare(
+            'SELECT p.*, u.nombre AS cliente
+             FROM pedidos p JOIN usuarios u ON u.id = p.usuario_id
+             ORDER BY p.creado_en DESC, p.id DESC
+             LIMIT :limite'
+        );
+        $stmt->bindValue('limite', (int) $limite, PDO::PARAM_INT);
+        $stmt->execute();
+
+        return $this->adjuntarItems($stmt->fetchAll());
+    }
+
     // añade a cada pedido su lista de platos
     private function adjuntarItems(array $pedidos)
     {

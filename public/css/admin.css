@@ -374,6 +374,55 @@
     color: #4a4545;
 }
 
+/* --- dashboard con datos reales --- */
+.estado-pendiente {
+    background-color: #fff4dc;
+    color: #7a5200;
+}
+
+.estado-cancelado {
+    background-color: #ffe3e3;
+    color: #8f2222;
+}
+
+.bar-chart .bar {
+    min-height: 2px;
+}
+
+.bar-hoy {
+    background-color: #3e0a16;
+}
+
+.dashboard-vacio {
+    padding: 24px 0;
+    font-size: 13px;
+    color: #77716f;
+    text-align: center;
+}
+
+.chart-cabecera {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.chart-cabecera h2 {
+    margin-bottom: 0;
+}
+
+.chart-enlace {
+    font-size: 12px;
+    font-weight: 600;
+    color: #681225;
+    text-decoration: none;
+}
+
+.chart-enlace:hover {
+    text-decoration: underline;
+}
+
 
 @media (max-width: 900px) {
     .charts-grid {
