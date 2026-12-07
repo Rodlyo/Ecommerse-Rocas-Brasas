@@ -156,6 +156,13 @@ main {
     justify-self: start;
 }
 
+.featurette-cuadro img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
 .featurette-divisor {
     border: none;
     border-top: 1px solid #c4b5a2;
@@ -191,5 +198,137 @@ main {
     .featurette-invertida .featurette-cuadro {
         order: 0;
         justify-self: start;
+    }
+}
+
+/* ===== Carrusel de banners (inicio) ===== */
+.carrusel {
+    position: relative;
+    width: calc(100% - 80px);
+    max-width: 1120px;
+    /* los banners miden 1920x600; se muestran 420 px de alto (se recorta
+       el margen vacío de arriba y abajo, el texto queda completo) */
+    aspect-ratio: 1920 / 420;
+    overflow: hidden;
+    margin: 0 auto 80px;
+    background-color: #f8f5ef;
+    outline: none;
+}
+
+.carrusel:focus-visible {
+    box-shadow: inset 0 0 0 3px #681225;
+}
+
+.carrusel-pista {
+    display: flex;
+    height: 100%;
+    transition: transform 0.6s ease;
+}
+
+.carrusel-slide {
+    flex: 0 0 100%;
+    height: 100%;
+}
+
+.carrusel-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.carrusel-flecha {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    background-color: rgba(255, 255, 255, 0.85);
+    border: 1px solid #ded9d3;
+    color: #681225;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.carrusel-flecha:hover {
+    background-color: #ffffff;
+}
+
+.carrusel-flecha:focus-visible {
+    outline: 3px solid #681225;
+    outline-offset: 2px;
+}
+
+.carrusel-flecha svg {
+    width: 22px;
+    height: 22px;
+}
+
+.carrusel-anterior {
+    left: 12px;
+}
+
+.carrusel-siguiente {
+    right: 12px;
+}
+
+.carrusel-puntos {
+    position: absolute;
+    left: 50%;
+    bottom: 16px;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+}
+
+.carrusel-punto {
+    width: 12px;
+    height: 12px;
+    padding: 0;
+    background-color: #ded9d3;
+    border: 2px solid #ffffff;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.carrusel-punto[aria-current="true"] {
+    background-color: #681225;
+}
+
+.carrusel-punto:focus-visible {
+    outline: 2px solid #681225;
+    outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+    .carrusel {
+        width: calc(100% - 48px);
+        margin-bottom: 50px;
+    }
+}
+
+@media (max-width: 600px) {
+    .carrusel-flecha {
+        display: none;
+    }
+
+    .carrusel-puntos {
+        bottom: 8px;
+    }
+
+    .carrusel-punto {
+        width: 10px;
+        height: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .carrusel-pista {
+        transition: none;
     }
 }
