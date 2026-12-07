@@ -26,6 +26,5 @@
 
     </div>
 
-    <script src="<?= asset('public/js/usuarios.js') ?>"></script>
 </body>
 </html>

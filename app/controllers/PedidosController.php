@@ -6,13 +6,77 @@ require_once __DIR__ . '/../models/Pedido.php';
 
 class PedidosController extends Controller
 {
-    // pedidos
+    const DESTINOS_GESTION = [
+        'gestion-pedidos', 'gestion-pedidos?ver=entregados', 'gestion-pedidos?ver=cancelados', 'gestion-pedidos?ver=todos',
+        'admin/pedidos', 'admin/pedidos?ver=entregados', 'admin/pedidos?ver=cancelados', 'admin/pedidos?ver=todos',
+    ];
+
+    // mis pedidos
     public function index()
     {
+        $logueado = !empty($_SESSION['usuario_id']);
+
         $this->render('usuario/pedidos', [
             'activo' => 'pedidos',
-            'logueado' => !empty($_SESSION['usuario_id']),
+            'logueado' => $logueado,
+            'pedidos' => $logueado ? (new Pedido())->listarPorUsuario($_SESSION['usuario_id']) : [],
+            'aviso' => $this->tomarFlash(),
         ]);
+    }
+
+    // el cliente cancela su pedido pendiente
+    public function cancelar()
+    {
+        $this->requerirLogin();
+        $this->verificarCsrf();
+
+        $id = filter_var($_POST['id'] ?? '', FILTER_VALIDATE_INT);
+        $error = $id
+            ? (new Pedido())->cambiarEstado($id, 'Cancelado', $_SESSION['usuario_id'])
+            : 'El pedido no existe';
+
+        $this->flash($error ? 'error' : 'exito', $error ?? 'Pedido #' . $id . ' cancelado');
+        $this->redirigir('pedidos');
+    }
+
+    // cocina y admin cambian el estado
+    public function estado()
+    {
+        $this->requerirLogin(['cocina', 'admin']);
+        $this->verificarCsrf();
+
+        $porDefecto = $_SESSION['usuario_rol'] === 'admin' ? 'admin/pedidos' : 'gestion-pedidos';
+        $volver = $this->destinoSeguro($_POST['volver'] ?? '', self::DESTINOS_GESTION, $porDefecto);
+
+        $id = filter_var($_POST['id'] ?? '', FILTER_VALIDATE_INT);
+        $nuevo = $_POST['estado'] ?? '';
+
+        $error = ($id && array_key_exists($nuevo, Pedido::TRANSICIONES))
+            ? (new Pedido())->cambiarEstado($id, $nuevo)
+            : 'Solicitud no válida';
+
+        $this->flash($error ? 'error' : 'exito', $error ?? 'Pedido #' . $id . ' → ' . $nuevo);
+        $this->redirigir($volver);
+    }
+
+    // datos de la vista de gestión (los usan CocinaController y AdminController)
+    public static function datosGestion($rutaBase)
+    {
+        $ver = $_GET['ver'] ?? 'activos';
+        if (!array_key_exists($ver, Pedido::VISTAS)) {
+            $ver = 'activos';
+        }
+
+        $aviso = $_SESSION['flash'] ?? null;
+        unset($_SESSION['flash']);
+
+        return [
+            'pedidos' => (new Pedido())->listar(Pedido::VISTAS[$ver]),
+            'ver' => $ver,
+            'rutaBase' => $rutaBase,
+            'volver' => $rutaBase . ($ver === 'activos' ? '' : '?ver=' . $ver),
+            'aviso' => $aviso,
+        ];
     }
 
     // crear pedido desde el carrito (JSON)

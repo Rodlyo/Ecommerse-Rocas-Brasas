@@ -1,110 +1,94 @@
+<?php
+$e = function ($valor) {
+    return htmlspecialchars((string) $valor);
+};
+$campo = function ($clave) use ($editando) {
+    return htmlspecialchars((string) ($editando[$clave] ?? ''));
+};
+$enEdicion = !empty($editando['id']);
+$miId = (int) $_SESSION['usuario_id'];
+?>
                 <div class="seccion-titulo">
                     <h1>Gestión de Usuarios</h1>
                     <p>CRUD de usuarios: agregar, editar y eliminar cuentas del sistema.</p>
                 </div>
 
-                <div class="formulario">
+                <?php if ($aviso): ?>
+                    <div class="aviso aviso-<?= $e($aviso['tipo']) ?>" role="status"><?= $e($aviso['mensaje']) ?></div>
+                <?php endif; ?>
+
+                <form class="formulario" method="post" action="<?= BASE_URL ?>admin/usuarios/guardar" id="form-usuario" autocomplete="off">
+                    <?= csrf_campo() ?>
+                    <?php if ($enEdicion): ?>
+                        <input type="hidden" name="id" value="<?= (int) $editando['id'] ?>">
+                        <p class="formulario-modo">Editando el usuario #<?= (int) $editando['id'] ?> · deja la contraseña vacía para no cambiarla</p>
+                    <?php endif; ?>
+
                     <div class="input-group">
-                        <input type="text" id="nombre" placeholder="Nombre de Usuario">
-                        <input type="text" id="correo" placeholder="Correo electrónico">
+                        <input type="text" name="nombre" placeholder="Nombre completo" maxlength="100" required value="<?= $campo('nombre') ?>">
+                        <input type="email" name="email" placeholder="Correo electrónico" maxlength="150" required value="<?= $campo('email') ?>">
                     </div>
                     <div class="input-group">
-                        <input type="text" id="telefono" placeholder="Teléfono">
-                        <select id="rol">
+                        <input type="text" name="dni" placeholder="DNI (8 dígitos)" inputmode="numeric" pattern="\d{8}" maxlength="8" required value="<?= $campo('dni') ?>">
+                        <input type="text" name="telefono" placeholder="Teléfono (9 dígitos)" inputmode="numeric" pattern="\d{9}" maxlength="9" required value="<?= $campo('telefono') ?>">
+                        <select name="rol" required>
                             <option value="">Selecciona un rol</option>
-                            <option value="usuario">Usuario</option>
-                            <option value="cocina">Cocina</option>
-                            <option value="admin">Admin</option>
+                            <?php foreach ($roles as $clave => $texto): ?>
+                                <option value="<?= $clave ?>" <?= ($editando['rol'] ?? '') === $clave ? 'selected' : '' ?>><?= $texto ?></option>
+                            <?php endforeach; ?>
                         </select>
                     </div>
                     <div class="input-group">
-                        <input type="password" id="password" placeholder="Contraseña">
-                        <input type="password" id="password2" placeholder="Confirmar contraseña">
+                        <input type="password" name="password" placeholder="<?= $enEdicion ? 'Nueva contraseña (opcional)' : 'Contraseña (mín. 8 caracteres)' ?>" autocomplete="new-password" <?= $enEdicion ? '' : 'required' ?>>
+                        <input type="password" name="confirmar" placeholder="Confirmar contraseña" autocomplete="new-password" <?= $enEdicion ? '' : 'required' ?>>
                     </div>
-                    <div>
-                        <button type="button" id="btnRegistrar" class="btn-guardar">Registrar Usuario</button>
+                    <div class="formulario-botones">
+                        <button type="submit" class="btn-guardar"><?= $enEdicion ? 'Guardar Cambios' : 'Registrar Usuario' ?></button>
+                        <?php if ($enEdicion): ?>
+                            <a class="btn-cancelar" href="<?= BASE_URL ?>admin/usuarios">Cancelar</a>
+                        <?php endif; ?>
                     </div>
-                </div>
+                </form>
 
                 <div class="tabla-contenedor">
                     <table class="tabla-crud">
                         <thead>
                             <tr>
                                 <th>ID</th>
-                                <th>Nombre de Usuario</th>
+                                <th>Nombre</th>
                                 <th>Correo</th>
+                                <th>DNI</th>
                                 <th>Teléfono</th>
                                 <th>Rol</th>
+                                <th>Pedidos</th>
+                                <th>Registrado</th>
                                 <th>Acciones</th>
                             </tr>
                         </thead>
-                        <tbody id="cuerpoTabla">
-                            <tr>
-                                <td class="col-id">1</td>
-                                <td class="col-nombre"><strong>Usuario1</strong></td>
-                                <td class="col-correo">usuario1@gmail.com</td>
-                                <td class="col-telefono">911111111</td>
-                                <td class="col-rol">Usuario</td>
-                                <td class="celda-acciones">
-                                    <button class="btn-accion btn-editar">Editar</button>
-                                    <button class="btn-accion btn-eliminar">Eliminar</button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="col-id">2</td>
-                                <td class="col-nombre"><strong>Usuario2</strong></td>
-                                <td class="col-correo">usuario2@gmail.com</td>
-                                <td class="col-telefono">922222222</td>
-                                <td class="col-rol">Cocina</td>
-                                <td class="celda-acciones">
-                                    <button class="btn-accion btn-editar">Editar</button>
-                                    <button class="btn-accion btn-eliminar">Eliminar</button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="col-id">3</td>
-                                <td class="col-nombre"><strong>Usuario3</strong></td>
-                                <td class="col-correo">usuario3@gmail.com</td>
-                                <td class="col-telefono">933333333</td>
-                                <td class="col-rol">Admin</td>
-                                <td class="celda-acciones">
-                                    <button class="btn-accion btn-editar">Editar</button>
-                                    <button class="btn-accion btn-eliminar">Eliminar</button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="col-id">4</td>
-                                <td class="col-nombre"><strong>Usuario4</strong></td>
-                                <td class="col-correo">usuario4@gmail.com</td>
-                                <td class="col-telefono">944444444</td>
-                                <td class="col-rol">Usuario</td>
-                                <td class="celda-acciones">
-                                    <button class="btn-accion btn-editar">Editar</button>
-                                    <button class="btn-accion btn-eliminar">Eliminar</button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="col-id">5</td>
-                                <td class="col-nombre"><strong>Usuario5</strong></td>
-                                <td class="col-correo">usuario5@gmail.com</td>
-                                <td class="col-telefono">955555555</td>
-                                <td class="col-rol">Cocina</td>
-                                <td class="celda-acciones">
-                                    <button class="btn-accion btn-editar">Editar</button>
-                                    <button class="btn-accion btn-eliminar">Eliminar</button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="col-id">6</td>
-                                <td class="col-nombre"><strong>Usuario6</strong></td>
-                                <td class="col-correo">usuario6@gmail.com</td>
-                                <td class="col-telefono">966666666</td>
-                                <td class="col-rol">Usuario</td>
-                                <td class="celda-acciones">
-                                    <button class="btn-accion btn-editar">Editar</button>
-                                    <button class="btn-accion btn-eliminar">Eliminar</button>
-                                </td>
-                            </tr>
+                        <tbody>
+                            <?php foreach ($usuarios as $usuario): ?>
+                                <?php $esYo = (int) $usuario['id'] === $miId; ?>
+                                <tr>
+                                    <td><?= (int) $usuario['id'] ?></td>
+                                    <td><strong><?= $e($usuario['nombre']) ?></strong><?= $esYo ? ' <span class="etiqueta-tu">(tú)</span>' : '' ?></td>
+                                    <td><?= $e($usuario['email']) ?></td>
+                                    <td><?= $e($usuario['dni']) ?></td>
+                                    <td><?= $e($usuario['telefono']) ?></td>
+                                    <td><?= $e($roles[$usuario['rol']] ?? $usuario['rol']) ?></td>
+                                    <td><?= (int) $usuario['pedidos'] ?></td>
+                                    <td><?= date('d/m/Y', strtotime($usuario['creado_en'])) ?></td>
+                                    <td class="celda-acciones">
+                                        <a class="btn-accion btn-editar" href="<?= BASE_URL ?>admin/usuarios?editar=<?= (int) $usuario['id'] ?>#form-usuario">Editar</a>
+                                        <?php if (!$esYo): ?>
+                                            <form class="form-inline" method="post" action="<?= BASE_URL ?>admin/usuarios/eliminar" onsubmit="return confirm('¿Eliminar la cuenta de &quot;<?= $e(addslashes($usuario['nombre'])) ?>&quot;?');">
+                                                <?= csrf_campo() ?>
+                                                <input type="hidden" name="id" value="<?= (int) $usuario['id'] ?>">
+                                                <button type="submit" class="btn-accion btn-eliminar">Eliminar</button>
+                                            </form>
+                                        <?php endif; ?>
+                                    </td>
+                                </tr>
+                            <?php endforeach; ?>
                         </tbody>
                     </table>
                 </div>

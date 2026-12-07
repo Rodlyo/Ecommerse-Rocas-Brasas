@@ -4,6 +4,46 @@ require_once __DIR__ . '/../../core/Model.php';
 
 class Usuario extends Model
 {
+    const ROLES = [
+        'usuario' => 'Usuario',
+        'cocina' => 'Cocina',
+        'admin' => 'Admin',
+    ];
+
+    // gestión (admin)
+    public function listarTodos()
+    {
+        $stmt = $this->db->query(
+            'SELECT u.id, u.nombre, u.dni, u.telefono, u.email, u.rol, u.creado_en,
+                    (SELECT COUNT(*) FROM pedidos p WHERE p.usuario_id = u.id) AS pedidos
+             FROM usuarios u
+             ORDER BY u.id'
+        );
+        return $stmt->fetchAll();
+    }
+
+    public function cambiarRol($id, $rol)
+    {
+        $stmt = $this->db->prepare('UPDATE usuarios SET rol = :rol WHERE id = :id');
+        $stmt->execute(['rol' => $rol, 'id' => $id]);
+    }
+
+    // eliminar (devuelve el mensaje de error o null)
+    public function eliminar($id)
+    {
+        $stmt = $this->db->prepare('SELECT COUNT(*) FROM pedidos WHERE usuario_id = :id');
+        $stmt->execute(['id' => $id]);
+
+        if ((int) $stmt->fetchColumn() > 0) {
+            return 'Este usuario tiene pedidos registrados y no se puede eliminar';
+        }
+
+        $stmt = $this->db->prepare('DELETE FROM usuarios WHERE id = :id');
+        $stmt->execute(['id' => $id]);
+
+        return $stmt->rowCount() > 0 ? null : 'El usuario no existe';
+    }
+
     // buscar
     public function buscarPorEmail($email)
     {

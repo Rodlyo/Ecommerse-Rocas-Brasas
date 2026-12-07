@@ -143,3 +143,71 @@
 .btn-eliminar:hover {
     background-color: #8f2222;
 }
+
+/* --- gestión real (avisos, edición, acciones) --- */
+.aviso {
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    border-left: 4px solid;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.aviso-exito {
+    background-color: #e7f4ea;
+    border-color: #1e7a34;
+    color: #155d27;
+}
+
+.aviso-error {
+    background-color: #ffe3e3;
+    border-color: #b02a2a;
+    color: #8f2222;
+}
+
+.formulario-modo {
+    margin-bottom: 15px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #681225;
+}
+
+.formulario-botones {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn-cancelar {
+    padding: 12px 20px;
+    border: 1px solid #ded9d3;
+    color: #77716f;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.btn-cancelar:hover {
+    background-color: #f1ece3;
+    color: #302c2c;
+}
+
+a.btn-accion {
+    display: inline-block;
+    text-decoration: none;
+}
+
+.form-inline {
+    display: inline;
+    margin: 0;
+}
+
+.etiqueta-tu {
+    font-size: 12px;
+    color: #77716f;
+}
+
+.tabla-vacia {
+    text-align: center;
+    color: #77716f;
+}

@@ -3,9 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rocas Brasas - <?= htmlspecialchars($seccion) ?></title>
+    <?php if ($ver === 'activos'): ?>
+        <meta http-equiv="refresh" content="30">
+    <?php endif; ?>
+    <title>Rocas Brasas - Pedidos</title>
     <link rel="stylesheet" href="<?= asset('public/css/base.css') ?>">
     <link rel="stylesheet" href="<?= asset('public/css/admin.css') ?>">
+    <link rel="stylesheet" href="<?= asset('public/css/menu.css') ?>">
+    <link rel="stylesheet" href="<?= asset('public/css/pedidos.css') ?>">
 </head>
 <body>
 
@@ -17,10 +22,8 @@
 
             <?php include __DIR__ . '/_topbar.php'; ?>
 
-            <main class="contenido-dashboard">
-                <div class="en-construccion">
-                    <h1>EN CONSTRUCCIÓN</h1>
-                </div>
+            <main class="contenido-dashboard contenido-inicio">
+                <?php include __DIR__ . '/../partials/gestion_pedidos.php'; ?>
             </main>
 
         </div>

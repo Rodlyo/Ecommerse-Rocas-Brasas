@@ -22,15 +22,45 @@ class Controller
         exit;
     }
 
-    // acceso
+    // acceso ($rol puede ser un rol o una lista de roles)
     protected function requerirLogin($rol = null)
     {
         if (empty($_SESSION['usuario_id'])) {
             $this->redirigir('login');
         }
 
-        if ($rol !== null && $_SESSION['usuario_rol'] !== $rol) {
+        if ($rol !== null && !in_array($_SESSION['usuario_rol'], (array) $rol, true)) {
             $this->redirigir();
         }
+    }
+
+    // avisos entre redirecciones
+    protected function flash($tipo, $mensaje)
+    {
+        $_SESSION['flash'] = ['tipo' => $tipo, 'mensaje' => $mensaje];
+    }
+
+    protected function tomarFlash()
+    {
+        $aviso = $_SESSION['flash'] ?? null;
+        unset($_SESSION['flash']);
+        return $aviso;
+    }
+
+    // csrf
+    protected function verificarCsrf()
+    {
+        $token = $_POST['csrf'] ?? '';
+
+        if (empty($_SESSION['csrf']) || !is_string($token) || !hash_equals($_SESSION['csrf'], $token)) {
+            http_response_code(403);
+            die('Solicitud no válida. Recarga la página e inténtalo de nuevo.');
+        }
+    }
+
+    // volver solo a rutas conocidas
+    protected function destinoSeguro($ruta, array $permitidas, $porDefecto)
+    {
+        return in_array($ruta, $permitidas, true) ? $ruta : $porDefecto;
     }
 }

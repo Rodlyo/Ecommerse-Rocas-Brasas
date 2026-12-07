@@ -6,12 +6,12 @@ $enlaces = [
     'inicio' => ['Inicio', BASE_URL],
     'menu' => ['Menú', BASE_URL . 'menu'],
     'pedidos' => ['Mis Pedidos', BASE_URL . 'pedidos'],
-    'contacto' => ['Contacto', '#'],
+    'contacto' => ['Contacto', BASE_URL . 'contacto'],
 ];
 
 if ($rol === 'cocina') {
     $enlaces['gestion-menu'] = ['Gestión Menú', BASE_URL . 'gestion-menu'];
-    $enlaces['reservas'] = ['Gestión Reservas', '#'];
+    $enlaces['gestion-pedidos'] = ['Pedidos', BASE_URL . 'gestion-pedidos'];
 }
 
 if ($rol === 'admin') {

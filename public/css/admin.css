@@ -153,14 +153,6 @@
     background-color: #f8f5ef;
 }
 
-.en-construccion h1 {
-    font-family: 'Inter', sans-serif;
-    font-size: 2.2rem;
-    letter-spacing: 2px;
-    color: #681225;
-    text-align: center;
-}
-
 .contenido-inicio {
     display: block;
     overflow-y: auto;

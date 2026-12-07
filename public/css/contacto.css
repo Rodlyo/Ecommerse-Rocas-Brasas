@@ -1,0 +1,287 @@
+/* ===== Contacto (una columna centrada, de arriba a abajo) ===== */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.contacto {
+    flex: 1;
+    padding: 60px 40px 80px;
+    background-color: #f8f5ef;
+}
+
+.contacto-columna {
+    max-width: 680px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* --- encabezado --- */
+.contacto-encabezado h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #302c2c;
+    margin-bottom: 12px;
+}
+
+.contacto-encabezado p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #77716f;
+}
+
+.contacto-demo {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 4px 12px;
+    background-color: #fff4dc;
+    border: 1px solid #e3c27a;
+    color: #7a5200;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* --- secciones separadas por una línea --- */
+.contacto-seccion {
+    margin-top: 48px;
+    padding-top: 48px;
+    border-top: 1px solid #c4b5a2;
+}
+
+.contacto-seccion h2 {
+    margin-bottom: 16px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #302c2c;
+}
+
+.contacto-seccion > p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #77716f;
+}
+
+.contacto-seccion .contacto-destacado {
+    font-size: 17px;
+    font-weight: 600;
+    color: #393434;
+}
+
+.contacto-nota {
+    margin-top: 12px;
+    font-size: 12px !important;
+    color: #77716f;
+}
+
+.contacto-mapa {
+    margin: 24px 0 16px;
+    border: 1px solid #ded9d3;
+    background-color: #f1ece3;
+    aspect-ratio: 16 / 9;
+}
+
+.contacto-mapa iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.contacto-enlace {
+    display: inline-block;
+    margin-top: 12px;
+    color: #681225;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.contacto-enlace:hover {
+    text-decoration: underline;
+}
+
+/* --- listas (horario y canales) --- */
+.contacto-lista {
+    max-width: 420px;
+    margin: 0 auto;
+    font-size: 14px;
+}
+
+.contacto-lista div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid #e6dfd4;
+}
+
+.contacto-lista div:last-child {
+    border-bottom: none;
+}
+
+.contacto-lista dt {
+    color: #77716f;
+}
+
+.contacto-lista dd {
+    font-weight: 600;
+    color: #393434;
+    text-align: right;
+}
+
+/* --- botón --- */
+.contacto-boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    padding: 0 26px;
+    background-color: #681225;
+    border: 1px solid #681225;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.contacto-boton:hover {
+    background-color: #53101d;
+}
+
+/* --- preguntas frecuentes --- */
+.contacto-faq {
+    text-align: left;
+    border-top: 1px solid #e6dfd4;
+}
+
+.contacto-faq details {
+    border-bottom: 1px solid #e6dfd4;
+}
+
+.contacto-faq summary {
+    position: relative;
+    padding: 16px 36px 16px 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: #302c2c;
+    cursor: pointer;
+    list-style: none;
+}
+
+.contacto-faq summary::-webkit-details-marker {
+    display: none;
+}
+
+.contacto-faq summary::after {
+    content: '+';
+    position: absolute;
+    right: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+    font-weight: 600;
+    color: #681225;
+}
+
+.contacto-faq details[open] summary::after {
+    content: '−';
+}
+
+.contacto-faq details p {
+    padding: 0 0 16px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #77716f;
+}
+
+/* --- formulario (al final) --- */
+.contacto-formulario form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 28px;
+    text-align: left;
+}
+
+.contacto-formulario label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #393434;
+}
+
+.contacto-formulario input,
+.contacto-formulario select,
+.contacto-formulario textarea {
+    padding: 12px;
+    background-color: #ffffff;
+    border: 1px solid #ded9d3;
+    color: #393434;
+    font-size: 14px;
+    outline: none;
+}
+
+.contacto-formulario textarea {
+    resize: vertical;
+    min-height: 140px;
+    line-height: 1.5;
+}
+
+.contacto-formulario input:focus,
+.contacto-formulario select:focus,
+.contacto-formulario textarea:focus {
+    border-color: #681225;
+}
+
+.contacto-formulario .contacto-boton {
+    align-self: center;
+    margin-top: 8px;
+}
+
+.contacto-fila {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.contacto-aviso {
+    margin-top: 20px;
+    padding: 12px 16px;
+    border-left: 4px solid;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: left;
+}
+
+.contacto-aviso-exito {
+    background-color: #e7f4ea;
+    border-color: #1e7a34;
+    color: #155d27;
+}
+
+.contacto-aviso-error {
+    background-color: #ffe3e3;
+    border-color: #b02a2a;
+    color: #8f2222;
+}
+
+/* --- móvil --- */
+@media (max-width: 600px) {
+    .contacto {
+        padding: 40px 16px 60px;
+    }
+
+    .contacto-seccion {
+        margin-top: 36px;
+        padding-top: 36px;
+    }
+
+    .contacto-fila {
+        grid-template-columns: 1fr;
+    }
+}
