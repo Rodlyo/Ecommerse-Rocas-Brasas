@@ -1,23 +1,39 @@
 # Rocas Brasas
 
-E-commerce para la pollería Rocas Brasas: carta en línea, cuentas de clientes y paneles para cocina y administración.
+E-commerce para la pollería Rocas Brasas: carta en línea con carrito de compras, pedidos para recojo en tienda, cuentas de clientes y paneles para cocina y administración.
+
+> Rocas Brasas es un proyecto académico: los datos del local (dirección, teléfonos, redes) son ficticios.
 
 ## Funcionalidades
 
-- Página de inicio con la presentación del restaurante.
-- Carta en línea con los platos activos, cargados desde la base de datos.
-- Registro de clientes con validación de DNI (8 dígitos), teléfono (9 dígitos), correo y contraseña (mínimo 8 caracteres).
-- Inicio y cierre de sesión con contraseñas cifradas.
-- Tres roles de usuario: cliente, cocina y administrador, cada uno con su propio menú de navegación.
-- Edición de perfil, con cambio de contraseña opcional.
-- Panel de cocina para la gestión del menú.
-- Panel de administración con resumen de ventas, gestión de usuarios y gestión del menú.
+**Clientes**
+- Página de inicio con carrusel de banners y presentación del restaurante.
+- Carta en línea cargada desde la base de datos, con filtros por categoría.
+- Carrito de compras con cantidades, cálculo de IGV (18 %) y control de stock; se conserva al recargar la página.
+- Pedido para recojo en tienda: hora de recojo, boleta o factura y forma de pago (efectivo, tarjeta o Yape/Plin con QR de demostración).
+- Mis Pedidos: historial con el estado de cada pedido y cancelación mientras está pendiente.
+- Registro con validación de DNI (8 dígitos), teléfono (9 dígitos), correo y contraseña (mínimo 8 caracteres).
+- Inicio y cierre de sesión con contraseñas cifradas, y edición de perfil.
+- Página de contacto con ubicación, horario, preguntas frecuentes, Libro de Reclamaciones y formulario (simulado).
+
+**Cocina**
+- Gestión de pedidos: Pendiente → Preparando → Listo → Entregado, o cancelación con devolución de stock. La lista se actualiza cada 30 segundos.
+- Gestión del menú: registrar, editar, activar/desactivar y eliminar platos.
+
+**Administrador**
+- Dashboard con datos reales: ventas y pedidos del día, usuarios, platos activos, ventas de los últimos 7 días, platos más vendidos y pedidos recientes.
+- Gestión de usuarios: registrar, editar, asignar rol y eliminar cuentas.
+- Gestión del menú y de pedidos, igual que cocina.
+
+**Seguridad**
+- Acceso por rol (cliente, cocina y administrador).
+- Consultas preparadas con PDO, escape de HTML y tokens CSRF en los formularios de gestión.
 
 ## Tecnologías
 
 - PHP (sin frameworks), con arquitectura MVC propia
 - MySQL / MariaDB mediante PDO
-- HTML5, CSS3 y JavaScript
+- HTML5, CSS3 y JavaScript sin librerías
 - Apache con URLs amigables (`.htaccess`)
 - XAMPP como entorno local
 
@@ -25,45 +41,93 @@ E-commerce para la pollería Rocas Brasas: carta en línea, cuentas de clientes 
 
 ```
 rocas-brasas/
-├── index.php                  - Punto de entrada: carga archivos y define las rutas
+├── index.php                  - Punto de entrada: carga archivos, helpers y define las rutas
 ├── .htaccess                  - Redirige todas las URLs a index.php
+├── .gitattributes             - Configuración de Git (clasificación de archivos)
 ├── database.sql               - Base de datos con tablas y datos de prueba
 │
 ├── config/
-│   └── db.php                 - Conexión a MySQL
+│   ├── db.php                 - Conexión a MySQL
+│   └── negocio.php            - Datos del local (ficticios) para la página de contacto
 │
 ├── core/                      - Base del patrón MVC
 │   ├── Router.php             - Asigna cada URL a su controlador
-│   ├── Controller.php         - Controlador base (render, redirigir, acceso)
+│   ├── Controller.php         - Controlador base (render, redirigir, acceso por rol, avisos, CSRF)
 │   └── Model.php              - Modelo base con la conexión
 │
 ├── app/
 │   ├── controllers/           - Reciben la petición y llaman al modelo y la vista
 │   │   ├── HomeController.php
-│   │   ├── AuthController.php     - Login, registro y logout
-│   │   ├── PerfilController.php
-│   │   ├── MenuController.php
-│   │   ├── PedidosController.php
-│   │   ├── CocinaController.php
-│   │   ├── AdminController.php
-│   │   └── RecuperarController.php
+│   │   ├── AuthController.php       - Login, registro y logout
+│   │   ├── PerfilController.php     - Editar perfil
+│   │   ├── RecuperarController.php  - Recuperar contraseña (solo pantalla)
+│   │   ├── MenuController.php       - Carta y carrito
+│   │   ├── PedidosController.php    - Crear pedido, Mis Pedidos, cancelar y cambiar estado
+│   │   ├── PlatosController.php     - Guardar y eliminar platos (cocina y admin)
+│   │   ├── CocinaController.php     - Gestión de menú y pedidos (cocina)
+│   │   ├── AdminController.php      - Dashboard, usuarios, menú y pedidos (admin)
+│   │   └── ContactoController.php   - Página de contacto y formulario simulado
 │   │
 │   ├── models/                - Consultas a la base de datos
 │   │   ├── Usuario.php
-│   │   └── Plato.php
+│   │   ├── Plato.php
+│   │   └── Pedido.php
 │   │
 │   └── views/                 - Pantallas en HTML + PHP
-│       ├── home/              - Inicio
-│       ├── menu/              - Carta
-│       ├── auth/              - Login, registro y recuperar contraseña
-│       ├── perfil/            - Editar perfil
-│       ├── usuario/           - Mis pedidos
-│       ├── cocina/            - Gestión del menú (cocina)
-│       ├── admin/             - Panel de administración
-│       └── partials/          - Navbar, footer y tablas reutilizables
+│       ├── home/
+│       │   └── index.php          - Inicio con carrusel
+│       ├── menu/
+│       │   └── index.php          - Carta, carrito y checkout
+│       ├── contacto/
+│       │   └── index.php          - Contacto, preguntas frecuentes y reclamaciones
+│       ├── auth/
+│       │   ├── login.php
+│       │   ├── registro.php
+│       │   └── recuperar.php
+│       ├── perfil/
+│       │   └── editar.php
+│       ├── usuario/
+│       │   └── pedidos.php        - Mis Pedidos
+│       ├── cocina/
+│       │   ├── menu.php           - Gestión del menú
+│       │   └── pedidos.php        - Gestión de pedidos
+│       ├── admin/
+│       │   ├── inicio.php         - Dashboard
+│       │   ├── usuarios.php       - Gestión de usuarios
+│       │   ├── menu.php           - Gestión del menú
+│       │   ├── pedidos.php        - Gestión de pedidos
+│       │   ├── _sidebar.php       - Menú lateral del panel
+│       │   └── _topbar.php        - Barra superior del panel
+│       └── partials/              - Piezas reutilizables
+│           ├── navbar.php
+│           ├── footer.php
+│           ├── crud_menu.php          - Formulario y tabla de platos
+│           ├── crud_usuarios.php      - Formulario y tabla de usuarios
+│           └── gestion_pedidos.php    - Tabla de pedidos (cocina y admin)
 │
 └── public/                    - Archivos que carga el navegador
-    ├── css/                   - Estilos por pantalla
-    ├── js/                    - Mostrar contraseña y CRUD de usuarios
-    └── img/                   - Imágenes del sitio
+    ├── css/
+    │   ├── base.css           - Estilos generales y fuentes
+    │   ├── navbar.css
+    │   ├── footer.css
+    │   ├── home.css           - Inicio y carrusel
+    │   ├── carta.css          - Carta
+    │   ├── carrito.css        - Carrito, checkout y pago con QR
+    │   ├── pedidos.css        - Mis Pedidos y gestión de pedidos
+    │   ├── contacto.css
+    │   ├── menu.css           - Formularios y tablas de gestión
+    │   ├── admin.css          - Panel de administración
+    │   ├── auth.css
+    │   ├── login.css
+    │   ├── registro.css
+    │   └── perfil.css
+    ├── js/
+    │   ├── carrito.js         - Carrito, filtros y envío del pedido
+    │   ├── carrusel.js        - Carrusel de la página de inicio
+    │   └── login.js           - Mostrar u ocultar contraseña
+    └── img/
+        ├── carrusel1.png, carrusel2.png, carrusel3.png - Banners del carrusel
+        ├── pollo-parrilla.jpg
+        ├── restaurante-interior1.jpg
+        └── qr-demo.svg        - QR de demostración para Yape/Plin
 ```
