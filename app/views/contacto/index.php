@@ -111,14 +111,14 @@ $preguntas = [
                 <form method="post" action="<?= BASE_URL ?>contacto/enviar">
                     <?= csrf_campo() ?>
                     <label>Nombre completo *
-                        <input type="text" name="nombre" maxlength="100" required value="<?= $campo('nombre') ?>">
+                        <input type="text" name="nombre" maxlength="25" data-solo="letras" title="Solo letras y espacios (máximo 25)" required value="<?= $campo('nombre') ?>">
                     </label>
                     <div class="contacto-fila">
                         <label>Correo electrónico *
-                            <input type="email" name="email" maxlength="150" required value="<?= $campo('email') ?>">
+                            <input type="email" name="email" maxlength="25" required value="<?= $campo('email') ?>">
                         </label>
                         <label>Teléfono
-                            <input type="text" name="telefono" inputmode="numeric" pattern="\d{9}" maxlength="9" placeholder="Opcional" value="<?= $campo('telefono') ?>">
+                            <input type="text" name="telefono" inputmode="numeric" data-solo="numeros" pattern="\d{9}" maxlength="9" title="9 dígitos" placeholder="Opcional" value="<?= $campo('telefono') ?>">
                         </label>
                     </div>
                     <label>Asunto *
@@ -140,5 +140,6 @@ $preguntas = [
 
     <?php include __DIR__ . '/../partials/footer.php'; ?>
 
+    <script src="<?= asset('public/js/validaciones.js') ?>"></script>
 </body>
 </html>

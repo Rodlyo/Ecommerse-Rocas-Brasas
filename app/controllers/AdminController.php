@@ -61,7 +61,7 @@ class AdminController extends Controller
 
         $id = filter_var($_POST['id'] ?? '', FILTER_VALIDATE_INT) ?: 0;
         $datos = [
-            'nombre' => trim($_POST['nombre'] ?? ''),
+            'nombre' => Usuario::limpiarNombre($_POST['nombre'] ?? ''),
             'dni' => trim($_POST['dni'] ?? ''),
             'telefono' => trim($_POST['telefono'] ?? ''),
             'email' => trim($_POST['email'] ?? ''),

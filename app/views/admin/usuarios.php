@@ -26,5 +26,6 @@
 
     </div>
 
+    <script src="<?= asset('public/js/validaciones.js') ?>"></script>
 </body>
 </html>

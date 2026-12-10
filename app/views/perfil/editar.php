@@ -41,22 +41,22 @@
 
                 <div class="campo">
                     <label for="nombre">Nombre completo</label>
-                    <input type="text" id="nombre" name="nombre" value="<?= htmlspecialchars($usuario['nombre']) ?>" required>
+                    <input type="text" id="nombre" name="nombre" maxlength="25" data-solo="letras" title="Solo letras y espacios (máximo 25)" value="<?= htmlspecialchars($usuario['nombre']) ?>" required>
                 </div>
 
                 <div class="campo">
                     <label for="dni">DNI</label>
-                    <input type="text" id="dni" name="dni" maxlength="8" pattern="\d{8}" value="<?= htmlspecialchars($usuario['dni']) ?>" required>
+                    <input type="text" id="dni" name="dni" maxlength="8" pattern="\d{8}" inputmode="numeric" data-solo="numeros" title="8 dígitos" value="<?= htmlspecialchars($usuario['dni']) ?>" required>
                 </div>
 
                 <div class="campo">
                     <label for="telefono">Teléfono</label>
-                    <input type="text" id="telefono" name="telefono" maxlength="9" pattern="\d{9}" value="<?= htmlspecialchars($usuario['telefono']) ?>" required>
+                    <input type="text" id="telefono" name="telefono" maxlength="9" pattern="\d{9}" inputmode="numeric" data-solo="numeros" title="9 dígitos" value="<?= htmlspecialchars($usuario['telefono']) ?>" required>
                 </div>
 
                 <div class="campo">
                     <label for="email">Correo electrónico</label>
-                    <input type="email" id="email" name="email" value="<?= htmlspecialchars($usuario['email']) ?>" required>
+                    <input type="email" id="email" name="email" maxlength="25" value="<?= htmlspecialchars($usuario['email']) ?>" required>
                 </div>
 
                 <p class="divisor">Cambiar contraseña (opcional)</p>
@@ -64,7 +64,7 @@
                 <div class="campo">
                     <label for="password">Nueva contraseña</label>
                     <div class="input-password">
-                        <input type="password" id="password" name="password" placeholder="Mínimo 8 caracteres">
+                        <input type="password" id="password" name="password" placeholder="Entre 8 y 25 caracteres" minlength="8" maxlength="25">
                         <button type="button" class="mostrar" data-target="password">
                             <svg class="icono-ojo-abierto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"></path>
@@ -83,7 +83,7 @@
                 <div class="campo">
                     <label for="confirmar">Confirmar nueva contraseña</label>
                     <div class="input-password">
-                        <input type="password" id="confirmar" name="confirmar" placeholder="Repite la contraseña">
+                        <input type="password" id="confirmar" name="confirmar" placeholder="Repite la contraseña" minlength="8" maxlength="25">
                         <button type="button" class="mostrar" data-target="confirmar">
                             <svg class="icono-ojo-abierto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"></path>
@@ -110,5 +110,6 @@
     </main>
 
     <script src="<?= asset('public/js/login.js') ?>"></script>
+    <script src="<?= asset('public/js/validaciones.js') ?>"></script>
 </body>
 </html>

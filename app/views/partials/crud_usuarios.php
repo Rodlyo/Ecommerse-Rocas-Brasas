@@ -25,12 +25,12 @@ $miId = (int) $_SESSION['usuario_id'];
                     <?php endif; ?>
 
                     <div class="input-group">
-                        <input type="text" name="nombre" placeholder="Nombre completo" maxlength="100" required value="<?= $campo('nombre') ?>">
-                        <input type="email" name="email" placeholder="Correo electrónico" maxlength="150" required value="<?= $campo('email') ?>">
+                        <input type="text" name="nombre" placeholder="Nombre completo (solo letras)" maxlength="25" data-solo="letras" title="Solo letras y espacios (máximo 25)" required value="<?= $campo('nombre') ?>">
+                        <input type="email" name="email" placeholder="Correo electrónico" maxlength="25" required value="<?= $campo('email') ?>">
                     </div>
                     <div class="input-group">
-                        <input type="text" name="dni" placeholder="DNI (8 dígitos)" inputmode="numeric" pattern="\d{8}" maxlength="8" required value="<?= $campo('dni') ?>">
-                        <input type="text" name="telefono" placeholder="Teléfono (9 dígitos)" inputmode="numeric" pattern="\d{9}" maxlength="9" required value="<?= $campo('telefono') ?>">
+                        <input type="text" name="dni" placeholder="DNI (8 dígitos)" inputmode="numeric" data-solo="numeros" pattern="\d{8}" maxlength="8" title="8 dígitos" required value="<?= $campo('dni') ?>">
+                        <input type="text" name="telefono" placeholder="Teléfono (9 dígitos)" inputmode="numeric" data-solo="numeros" pattern="\d{9}" maxlength="9" title="9 dígitos" required value="<?= $campo('telefono') ?>">
                         <select name="rol" required>
                             <option value="">Selecciona un rol</option>
                             <?php foreach ($roles as $clave => $texto): ?>
@@ -39,8 +39,8 @@ $miId = (int) $_SESSION['usuario_id'];
                         </select>
                     </div>
                     <div class="input-group">
-                        <input type="password" name="password" placeholder="<?= $enEdicion ? 'Nueva contraseña (opcional)' : 'Contraseña (mín. 8 caracteres)' ?>" autocomplete="new-password" <?= $enEdicion ? '' : 'required' ?>>
-                        <input type="password" name="confirmar" placeholder="Confirmar contraseña" autocomplete="new-password" <?= $enEdicion ? '' : 'required' ?>>
+                        <input type="password" name="password" placeholder="<?= $enEdicion ? 'Nueva contraseña (opcional)' : 'Contraseña (8 a 25 caracteres)' ?>" minlength="8" maxlength="25" autocomplete="new-password" <?= $enEdicion ? '' : 'required' ?>>
+                        <input type="password" name="confirmar" placeholder="Confirmar contraseña" minlength="8" maxlength="25" autocomplete="new-password" <?= $enEdicion ? '' : 'required' ?>>
                     </div>
                     <div class="formulario-botones">
                         <button type="submit" class="btn-guardar"><?= $enEdicion ? 'Guardar Cambios' : 'Registrar Usuario' ?></button>

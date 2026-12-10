@@ -4,6 +4,15 @@ require_once __DIR__ . '/../../core/Model.php';
 
 class Usuario extends Model
 {
+    // largo máximo de nombre, correo y contraseña
+    const MAX_CARACTERES = 25;
+
+    // quita espacios al inicio/fin y deja uno solo entre palabras ("Juan   Pérez" -> "Juan Pérez")
+    public static function limpiarNombre($nombre)
+    {
+        return preg_replace('/\s+/u', ' ', trim(is_string($nombre) ? $nombre : ''));
+    }
+
     const ROLES = [
         'usuario' => 'Usuario',
         'cocina' => 'Cocina',
@@ -92,6 +101,14 @@ class Usuario extends Model
             return 'Completa todos los campos';
         }
 
+        if (mb_strlen($datos['nombre']) > self::MAX_CARACTERES) {
+            return 'El nombre no puede tener más de ' . self::MAX_CARACTERES . ' caracteres';
+        }
+
+        if (!preg_match('/^[\p{L} ]+$/u', $datos['nombre'])) {
+            return 'El nombre solo puede tener letras y espacios';
+        }
+
         if (!ctype_digit($datos['dni']) || strlen($datos['dni']) !== 8) {
             return 'El DNI debe tener 8 dígitos';
         }
@@ -104,8 +121,16 @@ class Usuario extends Model
             return 'El correo electrónico no es válido';
         }
 
+        if (mb_strlen($datos['email']) > self::MAX_CARACTERES) {
+            return 'El correo no puede tener más de ' . self::MAX_CARACTERES . ' caracteres';
+        }
+
         if ($datos['password'] !== '' && strlen($datos['password']) < 8) {
             return 'La contraseña debe tener al menos 8 caracteres';
+        }
+
+        if (mb_strlen($datos['password']) > self::MAX_CARACTERES) {
+            return 'La contraseña no puede tener más de ' . self::MAX_CARACTERES . ' caracteres';
         }
 
         if ($datos['password'] !== $datos['confirmar']) {

@@ -45,7 +45,7 @@ class ContactoController extends Controller
         $this->verificarCsrf();
 
         $datos = [
-            'nombre' => trim($_POST['nombre'] ?? ''),
+            'nombre' => Usuario::limpiarNombre($_POST['nombre'] ?? ''),
             'email' => trim($_POST['email'] ?? ''),
             'telefono' => trim($_POST['telefono'] ?? ''),
             'asunto' => $_POST['asunto'] ?? '',
@@ -75,12 +75,20 @@ class ContactoController extends Controller
             return 'Completa tu nombre, correo y mensaje';
         }
 
-        if (mb_strlen($datos['nombre']) > 100) {
-            return 'El nombre no puede pasar de 100 caracteres';
+        if (mb_strlen($datos['nombre']) > Usuario::MAX_CARACTERES) {
+            return 'El nombre no puede tener más de ' . Usuario::MAX_CARACTERES . ' caracteres';
         }
 
-        if (!filter_var($datos['email'], FILTER_VALIDATE_EMAIL) || strlen($datos['email']) > 150) {
+        if (!preg_match('/^[\p{L} ]+$/u', $datos['nombre'])) {
+            return 'El nombre solo puede tener letras y espacios';
+        }
+
+        if (!filter_var($datos['email'], FILTER_VALIDATE_EMAIL)) {
             return 'El correo electrónico no es válido';
+        }
+
+        if (mb_strlen($datos['email']) > Usuario::MAX_CARACTERES) {
+            return 'El correo no puede tener más de ' . Usuario::MAX_CARACTERES . ' caracteres';
         }
 
         if ($datos['telefono'] !== '' && (!ctype_digit($datos['telefono']) || strlen($datos['telefono']) !== 9)) {

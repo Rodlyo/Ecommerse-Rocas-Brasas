@@ -17,7 +17,7 @@ class PerfilController extends Controller
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $datos = [
-                'nombre' => trim($_POST['nombre'] ?? ''),
+                'nombre' => Usuario::limpiarNombre($_POST['nombre'] ?? ''),
                 'dni' => trim($_POST['dni'] ?? ''),
                 'telefono' => trim($_POST['telefono'] ?? ''),
                 'email' => trim($_POST['email'] ?? ''),

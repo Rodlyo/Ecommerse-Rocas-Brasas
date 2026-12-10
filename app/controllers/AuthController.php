@@ -1,11 +1,12 @@
 <?php
 
 require_once __DIR__ . '/../../core/Controller.php';
+require_once __DIR__ . '/../../core/LimiteLogin.php';
 require_once __DIR__ . '/../models/Usuario.php';
 
 class AuthController extends Controller
 {
-    // login
+    // login (con límite de intentos: 5 fallos -> 5 minutos de bloqueo)
     public function login()
     {
         $error = null;
@@ -16,11 +17,18 @@ class AuthController extends Controller
 
             if ($email === '' || $password === '') {
                 $error = 'Completa todos los campos';
+            } elseif (($segundos = LimiteLogin::segundosBloqueado($email)) > 0) {
+                // bloqueado: no se revisa la contraseña, aunque sea correcta
+                $minutos = (int) ceil($segundos / 60);
+                $error = 'Demasiados intentos fallidos. Vuelve a intentarlo en ' . $minutos . ($minutos === 1 ? ' minuto' : ' minutos');
             } else {
                 $usuarioModelo = new Usuario();
                 $usuario = $usuarioModelo->buscarPorEmail($email);
 
                 if ($usuario && password_verify($password, $usuario['password'])) {
+                    LimiteLogin::limpiar($email);
+                    session_regenerate_id(true);
+
                     $_SESSION['usuario_id'] = $usuario['id'];
                     $_SESSION['usuario_nombre'] = $usuario['nombre'];
                     $_SESSION['usuario_rol'] = $usuario['rol'];
@@ -28,7 +36,14 @@ class AuthController extends Controller
                     $this->redirigir();
                 }
 
-                $error = 'Credenciales incorrectas';
+                $intentos = LimiteLogin::registrarFallo($email);
+                $quedan = LimiteLogin::MAX_INTENTOS - $intentos;
+
+                if ($quedan <= 0) {
+                    $error = 'Demasiados intentos fallidos. Bloqueado por ' . (LimiteLogin::SEGUNDOS_BLOQUEO / 60) . ' minutos';
+                } else {
+                    $error = 'Correo o contraseña incorrectos. Te ' . ($quedan === 1 ? 'queda 1 intento' : 'quedan ' . $quedan . ' intentos');
+                }
             }
         }
 
@@ -42,7 +57,7 @@ class AuthController extends Controller
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $datos = [
-                'nombre' => trim($_POST['nombre'] ?? ''),
+                'nombre' => Usuario::limpiarNombre($_POST['nombre'] ?? ''),
                 'dni' => trim($_POST['dni'] ?? ''),
                 'telefono' => trim($_POST['telefono'] ?? ''),
                 'email' => trim($_POST['email'] ?? ''),

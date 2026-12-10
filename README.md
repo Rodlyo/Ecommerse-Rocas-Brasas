@@ -28,6 +28,8 @@ E-commerce para la pollería Rocas Brasas: carta en línea con carrito de compra
 **Seguridad**
 - Acceso por rol (cliente, cocina y administrador).
 - Consultas preparadas con PDO, escape de HTML y tokens CSRF en los formularios de gestión.
+- Límite de intentos de login: tras 5 contraseñas incorrectas, ese correo queda bloqueado 5 minutos desde esa IP.
+- Validación de formularios en el navegador y en el servidor: nombre solo con letras, DNI y teléfono solo con números, y un máximo de 25 caracteres en nombre, correo y contraseña.
 
 ## Tecnologías
 
@@ -53,7 +55,12 @@ rocas-brasas/
 ├── core/                      - Base del patrón MVC
 │   ├── Router.php             - Asigna cada URL a su controlador
 │   ├── Controller.php         - Controlador base (render, redirigir, acceso por rol, avisos, CSRF)
-│   └── Model.php              - Modelo base con la conexión
+│   ├── Model.php              - Modelo base con la conexión
+│   └── LimiteLogin.php        - Límite de intentos de login (5 fallos → 5 minutos de bloqueo)
+│
+├── storage/                   - Archivos privados del servidor (no accesibles desde el navegador)
+│   ├── .htaccess              - Bloquea el acceso web a la carpeta
+│   └── intentos/              - Intentos fallidos de login (no se suben al repositorio)
 │
 ├── app/
 │   ├── controllers/           - Reciben la petición y llaman al modelo y la vista
@@ -124,7 +131,8 @@ rocas-brasas/
     ├── js/
     │   ├── carrito.js         - Carrito, filtros y envío del pedido
     │   ├── carrusel.js        - Carrusel de la página de inicio
-    │   └── login.js           - Mostrar u ocultar contraseña
+    │   ├── login.js           - Mostrar u ocultar contraseña
+    │   └── validaciones.js    - Solo letras en nombres y solo números en DNI y teléfono
     └── img/
         ├── carrusel1.png, carrusel2.png, carrusel3.png - Banners del carrusel
         ├── pollo-parrilla.jpg

@@ -41,28 +41,28 @@
 
                     <div class="campo">
                         <label for="nombre">NOMBRE</label>
-                        <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+                        <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" maxlength="25" data-solo="letras" title="Solo letras y espacios (máximo 25)" required>
                     </div>
 
                     <div class="campo">
                         <label for="dni">DNI</label>
-                        <input type="text" id="dni" name="dni" placeholder="8 dígitos" maxlength="8" pattern="\d{8}" required>
+                        <input type="text" id="dni" name="dni" placeholder="8 dígitos" maxlength="8" pattern="\d{8}" inputmode="numeric" data-solo="numeros" title="8 dígitos" required>
                     </div>
 
                     <div class="campo">
                         <label for="telefono">TELÉFONO</label>
-                        <input type="text" id="telefono" name="telefono" placeholder="9 dígitos" maxlength="9" pattern="\d{9}" required>
+                        <input type="text" id="telefono" name="telefono" placeholder="9 dígitos" maxlength="9" pattern="\d{9}" inputmode="numeric" data-solo="numeros" title="9 dígitos" required>
                     </div>
 
                     <div class="campo">
                         <label for="email">CORREO ELECTRÓNICO</label>
-                        <input type="email" id="email" name="email" placeholder="correo@ejemplo.com" required>
+                        <input type="email" id="email" name="email" placeholder="correo@ejemplo.com" maxlength="25" required>
                     </div>
 
                     <div class="campo">
                         <label for="password">CONTRASEÑA</label>
                         <div class="input-password">
-                            <input type="password" id="password" name="password" placeholder="Mínimo 8 caracteres" required>
+                            <input type="password" id="password" name="password" placeholder="Entre 8 y 25 caracteres" minlength="8" maxlength="25" required>
                             <button type="button" class="mostrar" data-target="password">◉</button>
                         </div>
                     </div>
@@ -70,7 +70,7 @@
                     <div class="campo">
                         <label for="confirmar">CONFIRMAR CONTRASEÑA</label>
                         <div class="input-password">
-                            <input type="password" id="confirmar" name="confirmar" placeholder="Repite tu contraseña" required>
+                            <input type="password" id="confirmar" name="confirmar" placeholder="Repite tu contraseña" minlength="8" maxlength="25" required>
                             <button type="button" class="mostrar" data-target="confirmar">◉</button>
                         </div>
                     </div>
@@ -92,5 +92,6 @@
     </main>
 
     <script src="<?= asset('public/js/login.js') ?>"></script>
+    <script src="<?= asset('public/js/validaciones.js') ?>"></script>
 </body>
 </html>
