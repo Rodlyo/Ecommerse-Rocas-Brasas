@@ -211,3 +211,89 @@ a.btn-accion {
     text-align: center;
     color: #77716f;
 }
+
+/* ===== Responsive: formularios y tablas de gestión ===== */
+@media (max-width: 900px) {
+    .contenido-crud {
+        padding: 24px 24px 40px;
+    }
+
+    /* tablet: los campos quedan de 2 en 2 */
+    .input-group {
+        flex-wrap: wrap;
+    }
+
+    .input-group input,
+    .input-group select {
+        flex: 1 1 calc(50% - 8px);
+        min-width: 0;
+    }
+
+    /* la tabla mantiene un ancho mínimo y se desliza dentro de su recuadro */
+    .tabla-crud {
+        min-width: 680px;
+    }
+}
+
+@media (max-width: 600px) {
+    .contenido-crud {
+        padding: 20px 16px 40px;
+    }
+
+    .seccion-titulo h1 {
+        font-size: 1.5rem;
+    }
+
+    .formulario {
+        padding: 16px;
+    }
+
+    /* celular: un campo por fila */
+    .input-group {
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 12px;
+    }
+
+    .input-group input,
+    .input-group select {
+        flex: none;
+        width: 100%;
+        min-height: 44px;
+    }
+
+    .formulario-botones {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btn-guardar,
+    .btn-cancelar {
+        width: 100%;
+        min-height: 44px;
+        text-align: center;
+    }
+
+    /* acciones de la tabla apiladas y más fáciles de tocar */
+    .celda-acciones {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .celda-acciones .btn-accion,
+    .celda-acciones .form-inline .btn-accion {
+        width: 100%;
+        min-height: 40px;
+        text-align: center;
+    }
+
+    .celda-acciones .form-inline {
+        display: block;
+    }
+}
+
+@media (max-width: 600px) {
+    .btn-cancelar {
+        display: block;
+    }
+}

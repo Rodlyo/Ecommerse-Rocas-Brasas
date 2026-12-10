@@ -166,3 +166,20 @@
         margin-bottom: 30px;
     }
 }
+
+/* ===== Responsive: registro en celular ===== */
+@media (max-width: 600px) {
+    .contenido {
+        padding: 24px 16px;
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        padding: 12px 16px;
+    }
+
+    .auth-panel {
+        padding: 24px 16px;
+    }
+}

@@ -89,3 +89,99 @@
 .btn-salir:hover {
     background-color: #f1ece3;
 }
+
+/* ===== Responsive: menú ☰ en tablet y celular ===== */
+.navbar-toggle {
+    display: none;
+}
+
+/* en escritorio el contenedor no afecta al diseño */
+.navbar-menu {
+    display: contents;
+}
+
+@media (max-width: 900px) {
+    .navbar-publico {
+        padding: 0 16px;
+        min-height: 60px;
+    }
+
+    .navbar-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        background: none;
+        border: 1px solid #ded9d3;
+        color: #4a0e1a;
+        cursor: pointer;
+    }
+
+    .navbar-toggle svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    .navbar-toggle .icono-cerrar,
+    .navbar-toggle[aria-expanded="true"] .icono-abrir {
+        display: none;
+    }
+
+    .navbar-toggle[aria-expanded="true"] .icono-cerrar {
+        display: block;
+    }
+
+    /* panel desplegable debajo del navbar */
+    .navbar-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        padding: 8px 16px 16px;
+        background-color: #faf7f1;
+        border-bottom: 1px solid #ded9d3;
+        box-shadow: 0 8px 16px rgba(48, 44, 44, 0.08);
+    }
+
+    .navbar-menu.abierto {
+        display: flex;
+    }
+
+    .nav-links {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+    }
+
+    .nav-links a {
+        display: flex;
+        align-items: center;
+        min-height: 48px;
+        font-size: 15px;
+        border-bottom: 1px solid #ece6dc;
+    }
+
+    .navbar-usuario {
+        justify-content: space-between;
+        padding-top: 16px;
+    }
+
+    .navbar-menu > .btn-entrar {
+        margin-top: 16px;
+        height: 44px;
+        font-size: 13px;
+    }
+
+    .navbar-usuario .btn-navbar {
+        height: 44px;
+        font-size: 13px;
+    }
+
+    .navbar-usuario-nombre {
+        font-size: 14px;
+    }
+}

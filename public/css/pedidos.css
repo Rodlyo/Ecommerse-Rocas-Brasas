@@ -310,3 +310,39 @@
         margin-left: 0;
     }
 }
+
+/* ===== Responsive: gestión de pedidos (cocina y admin) ===== */
+@media (max-width: 900px) {
+    /* la tabla de pedidos tiene 9 columnas: se desliza dentro de su recuadro */
+    .tabla-pedidos {
+        min-width: 900px;
+    }
+}
+
+@media (max-width: 600px) {
+    /* pestañas en una sola fila deslizable */
+    .pedidos-pestanas {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        scrollbar-width: thin;
+    }
+
+    .pedidos-pestanas a {
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+    }
+
+    .pedidos-refresco {
+        flex-shrink: 0;
+        width: auto;
+        margin-left: 8px;
+    }
+
+    .btn-pedido {
+        min-height: 44px;
+        font-size: 13px;
+    }
+}

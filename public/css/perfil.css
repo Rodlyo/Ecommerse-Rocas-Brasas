@@ -56,3 +56,23 @@
 .btn-secundario:hover {
     background-color: #f8f5ef;
 }
+
+/* ===== Responsive: perfil en celular ===== */
+@media (max-width: 600px) {
+    .perfil-wrap {
+        padding: 24px 16px;
+    }
+
+    /* botones apilados: primero "Guardar cambios" */
+    .acciones {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .btn-primario,
+    .btn-secundario {
+        width: 100%;
+        min-height: 44px;
+        text-align: center;
+    }
+}

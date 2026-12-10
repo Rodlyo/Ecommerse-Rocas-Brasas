@@ -87,3 +87,33 @@ main {
     color: #77716f;
     font-size: 14px;
 }
+
+/* ===== Responsive: carta ===== */
+@media (max-width: 900px) {
+    main {
+        padding: 48px 24px;
+    }
+
+    .menu-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+}
+
+@media (max-width: 600px) {
+    main {
+        padding: 32px 16px;
+    }
+
+    .menu-encabezado {
+        margin-bottom: 32px;
+    }
+
+    .menu-encabezado h1 {
+        font-size: 1.7rem;
+    }
+
+    .menu-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

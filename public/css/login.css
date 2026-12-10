@@ -251,3 +251,18 @@
 .footer a:hover {
     text-decoration: underline;
 }
+
+/* ===== Responsive: login (y navbar de las páginas que usan este archivo) ===== */
+@media (max-width: 600px) {
+    .navbar {
+        padding: 12px 16px;
+    }
+
+    .auth-panel {
+        padding: 24px 16px;
+    }
+
+    .contenido {
+        padding: 24px;
+    }
+}
